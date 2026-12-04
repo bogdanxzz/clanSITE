@@ -235,7 +235,17 @@ main {
   animation: hero-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both;
 }
 
+.hero__title {
+  position: relative;
+  display: table;
+  width: max-content;
+  max-width: 100%;
+  padding-bottom: clamp(36px, 4vw, 48px);
+}
+
 h1 {
+  width: max-content;
+  max-width: 100%;
   margin: 0;
   font-size: clamp(68px, 10.4vw, 142px);
   font-weight: 850;
@@ -247,14 +257,17 @@ h1 {
 
 h1 span {
   color: #e24632;
+  letter-spacing: 0.015em;
   text-shadow: 0 0 40px rgb(226 70 50 / 20%);
 }
 
 .hero__rule {
+  position: absolute;
+  bottom: 0;
+  left: 7px;
   display: block;
-  width: 100%;
+  width: calc(100% - 7px);
   height: clamp(24px, 3.2vw, 36px);
-  margin: 12px 0 0 7px;
   overflow: visible;
   filter: drop-shadow(0 0 4px rgb(226 70 50 / 28%));
 }
@@ -507,8 +520,57 @@ h1 span {
   line-height: 1.6;
 }
 
+.rules__clan-tag {
+  position: relative;
+  margin-top: 42px;
+  padding: 24px 26px 26px;
+  overflow: hidden;
+  border: 1px solid rgb(226 70 50 / 38%);
+  border-left: 4px solid #e24632;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgb(226 70 50 / 15%), transparent 58%),
+    linear-gradient(120deg, rgb(226 70 50 / 10%), rgb(20 16 15 / 92%) 66%);
+  box-shadow:
+    0 16px 42px rgb(0 0 0 / 24%),
+    inset 0 0 28px rgb(226 70 50 / 4%);
+}
+
+.rules__clan-tag-label {
+  margin: 0 0 9px;
+  color: #ff8065;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.rules__clan-tag h3 {
+  margin: 0 0 10px;
+  color: #fff4f0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.rules__clan-tag-text {
+  max-width: 700px;
+  margin: 0;
+  color: #e4d7d2;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.rules__clan-tag-text strong {
+  color: #ff624b;
+  font-weight: 800;
+  text-shadow: 0 0 16px rgb(226 70 50 / 28%);
+}
+
 .rules__closing {
-  margin: 30px 0 0;
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 9%);
   color: #f3f0ed;
   font-size: 16px;
   font-weight: 700;
@@ -628,6 +690,18 @@ h1 span {
   }
 
   .rules__closing {
+    font-size: 14px;
+  }
+
+  .rules__clan-tag {
+    padding: 20px 18px 22px;
+  }
+
+  .rules__clan-tag h3 {
+    font-size: 20px;
+  }
+
+  .rules__clan-tag-text {
     font-size: 14px;
   }
 }

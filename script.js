@@ -125,6 +125,82 @@ function stopWheelAnimation() {
   }
 }
 
+function initializeRulesSwitcher() {
+  const switchButton = document.querySelector("#rules-switch");
+  const rulesHeading = document.querySelector("#rules-title");
+  const rulesPages = document.querySelector("#rules-pages");
+  const voiceRules = document.querySelector("#voice-rules");
+  const clanRules = document.querySelector("#clan-rules");
+  const switchLabel = switchButton?.querySelector(".rules__switch-label");
+
+  if (!switchButton || !rulesHeading || !rulesPages || !voiceRules || !clanRules || !switchLabel) {
+    return;
+  }
+
+  let switching = false;
+
+  switchButton.addEventListener("click", () => {
+    if (switching) {
+      return;
+    }
+
+    const currentPage = voiceRules.hidden ? clanRules : voiceRules;
+    const nextPage = currentPage === voiceRules ? clanRules : voiceRules;
+    const showingCoreRules = nextPage === clanRules;
+    const nextHeading = showingCoreRules ? "Основные правила и наказания" : "Правила войса";
+    const nextButtonLabel = showingCoreRules ? "Правила войса" : "Основные правила";
+    const nextAriaLabel = showingCoreRules ? "Показать правила войса" : "Показать основные правила";
+
+    rulesHeading.textContent = nextHeading;
+    switchLabel.textContent = nextButtonLabel;
+    switchButton.setAttribute("aria-label", nextAriaLabel);
+    currentPage.setAttribute("aria-hidden", "true");
+    nextPage.setAttribute("aria-hidden", "false");
+    currentPage.inert = true;
+    nextPage.inert = false;
+
+    if (reducedMotion.matches) {
+      currentPage.hidden = true;
+      currentPage.classList.remove("is-active", "is-exiting");
+      nextPage.hidden = false;
+      nextPage.classList.add("is-active");
+      return;
+    }
+
+    switching = true;
+    switchButton.disabled = true;
+
+    const currentHeight = currentPage.getBoundingClientRect().height;
+    currentPage.classList.add("is-exiting");
+    nextPage.hidden = false;
+    nextPage.style.position = "absolute";
+    nextPage.style.inset = "0 0 auto";
+    nextPage.style.width = "100%";
+    rulesPages.style.height = `${currentHeight}px`;
+    rulesPages.offsetHeight;
+
+    window.requestAnimationFrame(() => {
+      currentPage.classList.remove("is-active");
+      nextPage.classList.add("is-active");
+      rulesPages.style.height = `${nextPage.scrollHeight}px`;
+
+      window.setTimeout(() => {
+        currentPage.hidden = true;
+        currentPage.classList.remove("is-exiting");
+        nextPage.style.removeProperty("position");
+        nextPage.style.removeProperty("inset");
+        nextPage.style.removeProperty("width");
+        rulesPages.style.height = `${nextPage.scrollHeight}px`;
+        window.requestAnimationFrame(() => {
+          rulesPages.style.removeProperty("height");
+          switching = false;
+          switchButton.disabled = false;
+        });
+      }, 440);
+    });
+  });
+}
+
 function initializeScrollReveals() {
   if (reducedMotion.matches || !("IntersectionObserver" in window)) {
     return;
@@ -303,5 +379,6 @@ window.addEventListener("touchstart", stopWheelAnimation, { passive: true });
 window.addEventListener("resize", requestMarkUpdate);
 reducedMotion.addEventListener("change", requestMarkUpdate);
 updateMarkDrift();
+initializeRulesSwitcher();
 initializeScrollReveals();
 initializeCursorTrail();
